@@ -1,0 +1,38 @@
+name: 'PR Security Reviewer'
+description: 'Automatically review PRs for security issues and post comments'
+author: 'Prateek Yadav'
+
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  github-token:
+    description: 'GitHub token for API access'
+    required: true
+  severity-threshold:
+    description: 'Minimum severity level to report (low, medium, high, critical)'
+    required: false
+    default: 'medium'
+  fail-on-findings:
+    description: 'Fail the action if security issues are found'
+    required: false
+    default: 'false'
+  ignore-patterns:
+    description: 'JSON array of glob patterns to ignore'
+    required: false
+    default: '[]'
+  custom-rules:
+    description: 'Path to custom rules YAML file'
+    required: false
+    default: ''
+
+outputs:
+  findings-count:
+    description: 'Number of security issues found'
+  findings-json:
+    description: 'JSON array of all findings'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
